@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Monitor, Moon, Sun, Zap } from "lucide-react";
 import { SegmentedToggle } from "@/client/components/SegmentedToggle";
 import { type ThemePreference, useThemePreference } from "@/client/lib/theme";
 
@@ -11,9 +11,10 @@ const THEME_OPTIONS: {
   { value: "system", label: "System", icon: <Monitor /> },
   { value: "light", label: "Light", icon: <Sun /> },
   { value: "dark", label: "Dark", icon: <Moon /> },
+  { value: "cyberpunk", label: "Cyberpunk", icon: <Zap /> },
 ];
 
-/** System / Light / Dark segmented radio, in the bar of `AppShell`. */
+/** Theme segmented radio, in the bar of `AppShell`. */
 export function ThemePreferenceRadio() {
   const { themePreference, setThemePreference } = useThemePreference();
 

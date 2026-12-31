@@ -1,10 +1,10 @@
-// The light/dark pick every Every App surface shares. The launcher and each
+// The theme pick every Every App surface shares. The launcher and each
 // app live on their own host (`<app>.<gateway host>`), so localStorage is per
 // surface; a cookie on the Gateway host reaches all of them. It is a display
 // choice only, so it is readable by script (not HttpOnly). This is a copy of
 // the launcher's convention: name, values and domain must match it.
 
-export type ThemePreference = "system" | "light" | "dark";
+export type ThemePreference = "system" | "light" | "dark" | "cyberpunk";
 
 const THEME_COOKIE_NAME = "everyapp-theme";
 
@@ -13,10 +13,13 @@ const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 /** The pick in a `document.cookie` string, or null when there is none. */
 export function readThemeCookie(cookie: string): ThemePreference | null {
   const match = new RegExp(
-    `(?:^|;\\s*)${THEME_COOKIE_NAME}=(system|light|dark)(?:;|$)`,
+    `(?:^|;\\s*)${THEME_COOKIE_NAME}=(system|light|dark|cyberpunk)(?:;|$)`,
   ).exec(cookie);
   const value = match?.[1];
-  return value === "system" || value === "light" || value === "dark"
+  return value === "system" ||
+    value === "light" ||
+    value === "dark" ||
+    value === "cyberpunk"
     ? value
     : null;
 }
@@ -79,4 +82,4 @@ export function writeThemeCookie(
  * or to null. Scripts that run before the bundle can't import, so they inline
  * this.
  */
-export const readThemeCookieScript = `var m = /(?:^|;\\s*)${THEME_COOKIE_NAME}=(system|light|dark)(?:;|$)/.exec(document.cookie); var p = m ? m[1] : null;`;
+export const readThemeCookieScript = `var m = /(?:^|;\\s*)${THEME_COOKIE_NAME}=(system|light|dark|cyberpunk)(?:;|$)/.exec(document.cookie); var p = m ? m[1] : null;`;

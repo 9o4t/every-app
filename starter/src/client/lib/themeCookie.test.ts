@@ -10,6 +10,7 @@ import {
 describe("readThemeCookie", () => {
   it("reads the pick among other cookies", () => {
     expect(readThemeCookie("a=1; everyapp-theme=dark; b=2")).toBe("dark");
+    expect(readThemeCookie("everyapp-theme=cyberpunk")).toBe("cyberpunk");
     expect(readThemeCookie("everyapp-theme=system")).toBe("system");
   });
 
@@ -23,6 +24,7 @@ describe("readThemeCookie", () => {
     const run = (cookie: string): unknown =>
       runInNewContext(`${readThemeCookieScript} p;`, { document: { cookie } });
     expect(run("a=1; everyapp-theme=light")).toBe("light");
+    expect(run("everyapp-theme=cyberpunk")).toBe("cyberpunk");
     expect(run("my-everyapp-theme=dark")).toBeNull();
   });
 });

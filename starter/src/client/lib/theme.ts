@@ -39,7 +39,7 @@ function readThemePreference(): ThemePreference {
 function readStoredThemePreference(): ThemePreference {
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === "light" || stored === "dark") {
+    if (stored === "light" || stored === "dark" || stored === "cyberpunk") {
       return stored;
     }
     return "system";
@@ -97,7 +97,8 @@ function writeThemePreference(
 
 function resolveThemeName(themePreference: ThemePreference): string {
   if (themePreference === "light") return LIGHT_THEME_NAME;
-  if (themePreference === "dark") return DARK_THEME_NAME;
+  if (themePreference === "dark" || themePreference === "cyberpunk")
+    return DARK_THEME_NAME;
 
   // "system" — resolve from OS preference
   if (
@@ -114,6 +115,10 @@ function applyThemePreference(themePreference: ThemePreference) {
     return;
   }
 
+  document.documentElement.toggleAttribute(
+    "data-cyberpunk",
+    themePreference === "cyberpunk",
+  );
   document.documentElement.setAttribute(
     "data-theme",
     resolveThemeName(themePreference),
@@ -178,7 +183,7 @@ export function useThemePreference() {
   }, [gatewayHostname]);
 
   React.useEffect(() => {
-    applyThemePreference(themePreference);
+    applyThemePreference(readThemePreference());
   }, [themePreference]);
 
   const setThemePreference = React.useCallback(
@@ -197,9 +202,10 @@ export const themePreferenceInitScript = `(() => {
   try {
     ${readThemeCookieScript}
     if (!p) p = window.localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
+    document.documentElement.toggleAttribute("data-cyberpunk", p === "cyberpunk");
     var t;
     if (p === "light") t = ${JSON.stringify(LIGHT_THEME_NAME)};
-    else if (p === "dark") t = ${JSON.stringify(DARK_THEME_NAME)};
+    else if (p === "dark" || p === "cyberpunk") t = ${JSON.stringify(DARK_THEME_NAME)};
     else t = window.matchMedia("(prefers-color-scheme: dark)").matches ? ${JSON.stringify(DARK_THEME_NAME)} : ${JSON.stringify(LIGHT_THEME_NAME)};
     document.documentElement.setAttribute("data-theme", t);
   } catch {

@@ -93,7 +93,7 @@ A look-up table: find the job, open the file, copy it. `starter/` is the templat
 | Pattern | Copy from | Note |
 | --- | --- | --- |
 | No cookies | `packages/sdk/src/server/everyApp.ts` | The Gateway strips them; keep preferences in `localStorage` |
-| Light, dark or system | `starter/src/client/lib/theme.ts`, `starter/src/client/lib/themeCookie.ts` | Read the shared `everyapp-theme` cookie first |
+| Light, dark, Cyberpunk or system | `starter/src/client/lib/theme.ts`, `starter/src/client/lib/themeCookie.ts` | Read the shared `everyapp-theme` cookie first |
 | A page that looks like an EveryApp app | `starter/src/routes/index.tsx`, `starter/src/client/components/AppShell.tsx`, `starter/src/client/components/ui/button.tsx` | `AppShell`, `PageHeader`, the components in `src/client/components/ui/` and the colour tokens of `src/client/styles/app.css`; `pnpm dlx shadcn@4.21.4 add <name>` for one that isn't there |
 | Security headers | `open-crm/src/server.ts` | `frame-ancestors 'self'` and a nonce per response |
 | Tests over queries | `starter/src/server/todos.test.ts` | In-memory SQLite with the app's migrations; two people's rows stay apart |

@@ -1,0 +1,102 @@
+/* Anchor: Tern dark-cyberpunk. Brighter cyan ink for reading; orange titles.
+   Keep the normal dark variant for icons, charts and native controls. */
+:root[data-cyberpunk] {
+  color-scheme: dark;
+  --tern-bg: #091833;
+  --tern-surface: #000b1e;
+  --tern-raised: #0b2956;
+  --tern-ink: #bcfcff;
+  --tern-secondary: #3af5ff;
+  --tern-muted: #80d9df;
+  --tern-title: #ffb36b;
+  --tern-line: #133e7c;
+  --tern-control: #5395c4;
+  --tern-accent: #ff568e;
+  --tern-link: #ff82ac;
+  --tern-success: #00ffb3;
+  --tern-warn: #ffd600;
+  --tern-danger: #ff6f61;
+  --tern-focus: #fe34ed;
+
+  --background: var(--tern-bg);
+  --foreground: var(--tern-ink);
+  --card: var(--tern-surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--tern-surface);
+  --popover-foreground: var(--foreground);
+  --primary: var(--tern-accent);
+  --primary-foreground: var(--tern-surface);
+  --secondary: var(--tern-raised);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--tern-raised);
+  --muted-foreground: var(--tern-muted);
+  --accent: var(--tern-raised);
+  --accent-foreground: var(--tern-secondary);
+  --destructive: var(--tern-danger);
+  --destructive-foreground: var(--tern-surface);
+  --success: var(--tern-success);
+  --success-foreground: var(--tern-surface);
+  --warning: var(--tern-warn);
+  --warning-foreground: var(--tern-surface);
+  --info: var(--tern-secondary);
+  --info-foreground: var(--tern-surface);
+  --border: var(--tern-line);
+  --input: var(--tern-control);
+  --ring: var(--tern-focus);
+  --chart-1: var(--tern-secondary);
+  --chart-2: var(--tern-accent);
+  --chart-3: var(--tern-success);
+  --chart-4: var(--tern-title);
+  --chart-5: #aa79ff;
+  --sidebar: var(--tern-surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+:root[data-cyberpunk] :where(h1, h2) {
+  color: var(--tern-title);
+}
+
+:root[data-cyberpunk] .text-primary {
+  color: var(--tern-link);
+}
+
+:root[data-cyberpunk] :focus-visible {
+  outline: 2px solid var(--tern-focus);
+  outline-offset: 3px;
+}
+
+/*! Tern palette
+MIT License
+
+Copyright (c) 2026 Stencil Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
+:root[data-cyberpunk] .metallic {
+  background: var(--tern-accent);
+  color: var(--tern-surface);
+  text-shadow: none;
+}

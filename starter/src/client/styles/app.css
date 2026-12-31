@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./shadcn.css";
+@import "./cyberpunk.css";
 
 /* The look every EveryApp app shares, as OpenCRM has it: shadcn components on
    Base UI (src/client/components/ui), coloured by the variables below. Change

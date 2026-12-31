@@ -84,7 +84,7 @@ repository beside it.
   `base-nova` components on Base UI, copied in as files, the ones the open
   apps use), `src/client/components/AppShell.tsx` (the frame every page sits
   in) and `PageHeader.tsx`, `src/client/styles/app.css` (the colour tokens,
-  light and dark), `src/client/lib/theme.ts` (the light, dark or system
+  light and dark), `src/client/lib/theme.ts` (the light, dark, Cyberpunk or system
   pick). Add a component with `pnpm dlx shadcn@4.21.4 add <name>`
   (`components.json` keeps the style). No hand-written `.card` or `.button`
   classes, no raw colours, no font of the app's own.

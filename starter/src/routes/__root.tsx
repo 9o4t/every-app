@@ -31,7 +31,12 @@ export const Route = createRootRoute({
 /** Toasts ("Copied") in the app's theme. */
 function ThemedToaster() {
   const { themePreference } = useThemePreference();
-  return <Toaster theme={themePreference} position="bottom-right" />;
+  return (
+    <Toaster
+      theme={themePreference === "cyberpunk" ? "dark" : themePreference}
+      position="bottom-right"
+    />
+  );
 }
 
 function RootDocument({ children }: { children: ReactNode }) {

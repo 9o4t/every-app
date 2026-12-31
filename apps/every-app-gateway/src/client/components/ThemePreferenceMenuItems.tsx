@@ -6,9 +6,10 @@ const THEME_OPTIONS: { value: ThemePreference; label: string }[] = [
   { value: "system", label: "System" },
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
+  { value: "cyberpunk", label: "Cyberpunk" },
 ];
 
-/** System / Light / Dark segmented radio, for the account menu. */
+/** Theme segmented radio, for the account menu. */
 export function ThemePreferenceRadio() {
   const { themePreference, setThemePreference } = useThemePreference();
 

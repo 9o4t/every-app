@@ -348,7 +348,7 @@ function AccountFooter({ canManageApps }: { canManageApps: boolean }) {
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
                     <DropdownMenuLabel>Theme</DropdownMenuLabel>
-                    <div className="px-1 pb-1">
+                    <div className="px-1 pb-1 [&_button]:flex-auto [&_button]:px-1">
                       <ThemePreferenceRadio />
                     </div>
                   </DropdownMenuGroup>
